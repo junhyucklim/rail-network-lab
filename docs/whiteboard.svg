@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1130">
+<style>
+text{font-family:Pretendard,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif;font-size:18px;fill:#222}
+.h{font-size:22px;font-weight:700}.b{font-weight:700}.m{text-anchor:middle}.r{font-size:20px}.s{font-size:16px}
+.p{fill:#FAFAF7;stroke:#DDD}.n{fill:#E9E9E4;stroke:#BBB}.o{fill:#F5A34B}.l{fill:none;stroke:#333;stroke-width:3}.d{stroke-dasharray:9 7}
+</style>
+<rect width="1200" height="1130" fill="#FFF"/>
+<text x="30" y="58" style="font-size:38px;font-weight:700">철도형 3거점 통신망 프로젝트</text>
+<text x="30" y="96">회선이 끊겨도 서비스가 유지되는 통신망을 만들고, 일부러 고장 내서 복구 시간을 잰다.</text>
+<text class="h" x="30" y="148">망 구성: 세 거점을 고리로 잇고 인터넷 백업을 둔다</text>
+<rect class="p" x="30" y="160" width="1140" height="370" rx="14"/>
+<path class="l d" d="M200 300V235H330M530 235H600V300"/>
+<path class="l" d="M320 355H480M720 355H880M200 410V490H500M700 490H1000V410"/>
+<rect class="n" x="330" y="190" width="200" height="90" rx="10"/>
+<text class="h m" x="430" y="227">인터넷</text>
+<text class="m" x="430" y="257">백업 VPN 경로</text>
+<rect class="n" x="80" y="300" width="240" height="110" rx="10"/>
+<text class="h m" x="200" y="347">현장 역사</text>
+<text class="m" x="200" y="377">설비·안내·CCTV망</text>
+<rect class="n" x="480" y="300" width="240" height="110" rx="10"/>
+<text class="h m" x="600" y="347">본사 관제센터</text>
+<text class="m" x="600" y="377">서버·감시·로그</text>
+<rect class="n" x="880" y="300" width="240" height="110" rx="10"/>
+<text class="h m" x="1000" y="347">지사</text>
+<text class="m" x="1000" y="377">사무·관리망</text>
+<text class="m" x="600" y="497">주회선 고리 (OSPF)</text>
+<rect class="o" x="214" y="424" width="100" height="34" rx="17"/>
+<text class="b m" x="264" y="447">① CCTV</text>
+<rect class="o" x="320" y="424" width="92" height="34" rx="17"/>
+<text class="b m" x="366" y="447">② 설비</text>
+<rect class="o" x="486" y="424" width="112" height="34" rx="17"/>
+<text class="b m" x="542" y="447">③ 시각표</text>
+<rect class="o" x="606" y="424" width="108" height="34" rx="17"/>
+<text class="b m" x="660" y="447">④ 장애</text>
+<text class="h" x="30" y="578">공공데이터 활용 (주황 번호가 위 그림의 자리)</text>
+<rect class="p" x="30" y="590" width="1140" height="250" rx="14"/>
+<path stroke="#DDD" d="M60 642H1140M60 690H1140M60 738H1140M60 786H1140"/>
+<text class="b" y="626"><tspan x="60">무료 공공데이터</tspan><tspan x="520">설계에서 쓰는 곳</tspan><tspan x="980">단계</tspan></text>
+<text class="r" y="673"><tspan x="60">① 부산교통공사 CCTV 설치현황</tspan><tspan x="520">CCTV망의 IP 수와 필요 대역폭 계산</tspan><tspan x="980">1 설계</tspan></text>
+<text class="r" y="721"><tspan x="60">② 서울교통공사 정보통신설비 정보</tspan><tspan x="520">장비 종류로 망을 나누는 기준</tspan><tspan x="980">1 설계</tspan></text>
+<text class="r" y="769"><tspan x="60">③ 국가철도공단 열차별 운행시각표</tspan><tspan x="520">모의 데이터를 보내 우선 처리 시험</tspan><tspan x="980">6 장애 실험</tspan></text>
+<text class="r" y="817"><tspan x="60">④ 인천 IFEZ 통합관제 장애 정보</tspan><tspan x="520">알림 등급의 참고</tspan><tspan x="980">5 감시</tspan></text>
+<text class="h" x="30" y="888">일정: 2026-12-24 ~ 2027-02-28</text>
+<rect class="p" x="30" y="900" width="1140" height="190" rx="14"/>
+<text class="b" y="930"><tspan x="50">12/28</tspan><tspan x="118">1/6</tspan><tspan x="239">1/20</tspan><tspan x="428">1/30</tspan><tspan x="563">2/12</tspan><tspan x="739">2/24</tspan><tspan x="901">2/28</tspan><tspan x="970">3월부터</tspan></text>
+<text class="s" y="953"><tspan x="50">첫 ping</tspan><tspan x="118">구성도로</tspan><tspan x="239">허용·차단 시험표</tspan><tspan x="428">회선 전환</tspan><tspan x="563">새 장비에서</tspan><tspan x="739">노트북을</tspan><tspan x="901">회고</tspan><tspan x="970">복학 병행</tspan></text>
+<text class="s" y="974"><tspan x="118">5분 설명</tspan><tspan x="239">전부 통과</tspan><tspan x="428">시간 측정</tspan><tspan x="563">시험 다시 통과</tspan><tspan x="739">꽂아 시연</tspan></text>
+<path fill="#FFD84D" stroke="#BBB" d="M50 994h65v64h-65z"/>
+<path class="n" d="M118 994h118v64h-118zM239 994h186v64h-186zM428 994h132v64h-132zM563 994h173v64h-173zM739 994h159v64h-159zM901 994h51v64h-51z"/>
+<path fill="#FFF" stroke="#555" stroke-dasharray="6 5" d="M970 994h180v64h-180z"/>
+<text class="b m" y="1033"><tspan x="82">0 기초</tspan><tspan x="177">1 설계</tspan><tspan x="332">2 본사망</tspan><tspan x="494">3 이중화</tspan><tspan x="649">4 방화벽·서버</tspan><tspan x="818">4.5 실물 장비</tspan><tspan x="926">정리</tspan></text>
+<text class="s m" x="1060" y="1021">5 감시 → 6 장애 실험</text>
+<text class="s m" x="1060" y="1044">→ 7 AI 보조</text>
+</svg>
