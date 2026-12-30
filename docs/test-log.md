@@ -97,3 +97,80 @@ interface GigabitEthernet0/0.60
 ### 남은 문제
 
 지금 규칙은 CCTV의 응답까지 모두 막습니다. 본사 서버가 영상을 가져오려면 그 응답만 허용하는 줄이 필요합니다. 본사망을 만들 때 추가하고 다시 시험합니다.
+
+## 2026-12-30 현장 역사: 망을 하나 추가할 때 무엇을 확인해야 할까
+
+도구: Cisco Packet Tracer
+
+### 구성
+
+스위치와 라우터 사이를 Fa0/24(100 Mbps)에서 Gi0/1(1 Gbps)로 옮기고, 전광판망과 관리망을 추가했습니다. 설계서의 CCTV 필요 대역폭 180 Mbps가 100 Mbps를 넘기 때문입니다.
+
+| 이름 | 역할 | VLAN | 스위치 포트 | IP |
+|---|---|---|---|---|
+| DISPLAY | 안내 전광판 | 50 | Fa0/4 | 10.30.50.11/26 |
+| ADMIN | 관리자 PC | 99 | Fa0/5 | 10.30.99.11/26 |
+| Switch0 | 스위치 관리 주소 | 99 | - | 10.30.99.2/26 |
+
+라우터에는 G0/0.50(10.30.50.1)과 G0/0.99(10.30.99.1)를 추가했습니다.
+
+### 결과
+
+| 번호 | 조건 | 출발 → 도착 | 예상 | 결과 |
+|---|---|---|---|---|
+| 1 | 선만 Gi0/1로 옮김 | TRAIN → 라우터 | 실패 | 실패 |
+| 2 | Gi0/1을 트렁크로 설정한 직후 | TRAIN → 라우터 | - | 실패 (Request timed out) |
+| 3 | 2번에서 기다린 뒤 | TRAIN → 라우터 | - | 성공 |
+| 4 | 트렁크에 VLAN 50을 허용하지 않음 | DISPLAY → 라우터 | 실패 | 실패 (Request timed out) |
+| 5 | 트렁크에 VLAN 50 허용, 전광판 ACL 없음 | DISPLAY → TRAIN | - | 성공 |
+| 6 | 5번과 같은 조건 | DISPLAY → CCTV1 | - | 실패 |
+| 7 | G0/0.50 in에 ACL 적용 | DISPLAY → TRAIN | 실패 | 실패 (Destination host unreachable) |
+| 8 | 관리망 추가 | ADMIN → 라우터, 스위치 | 성공 | 성공 |
+| 9 | 운행 설비 ACL 없음 | TRAIN → 스위치 관리 주소 | 실패 | 성공 |
+| 10 | G0/0.40 in에 ACL 적용 | TRAIN → 스위치 관리 주소 | 실패 | 실패 (Destination host unreachable) |
+| 11 | 10번과 같은 조건 | ADMIN → 스위치 관리 주소 | 성공 | 성공 |
+
+### 알게 된 것
+
+1번은 새 포트에 트렁크 설정이 없어서 실패했습니다. 설정은 선이 아니라 포트에 붙어 있습니다.
+
+2번은 `show interfaces trunk`에서 VLAN 40, 60이 허용되어 있었지만, STP 전달 상태인 VLAN은 none이었습니다. 포트가 열리기 전이었던 것으로 보이며, 기다린 뒤 성공했습니다.
+
+4번은 트렁크 허용 목록에 VLAN 50이 없어서 실패했습니다.
+
+5번과 9번은 출발하는 쪽 문에 ACL이 없어서 성공했습니다. 막는 규칙이 없으면 라우터는 모두 통과시킵니다.
+
+그래서 망을 하나 추가할 때는 네 가지를 함께 확인해야 합니다: 스위치 포트의 VLAN, 트렁크 허용 목록, 라우터 서브인터페이스, ACL.
+
+### 조치
+
+스위치
+
+```
+interface GigabitEthernet0/1
+ switchport mode trunk
+ switchport trunk allowed vlan 40,50,60,99
+interface FastEthernet0/24
+ shutdown
+interface Vlan99
+ ip address 10.30.99.2 255.255.255.192
+ no shutdown
+ip default-gateway 10.30.99.1
+```
+
+라우터
+
+```
+ip access-list extended DISPLAY-IN
+ deny ip any any
+ip access-list extended TRAIN-IN
+ deny ip any any
+interface GigabitEthernet0/0.50
+ ip access-group DISPLAY-IN in
+interface GigabitEthernet0/0.40
+ ip access-group TRAIN-IN in
+```
+
+### 남은 문제
+
+현장 역사의 CCTV, 전광판, 운행 설비는 지금 라우터를 넘어 어디로도 통신할 수 없습니다. 본사 서버를 만든 뒤 통신 허용표에 있는 통신만 열어야 합니다.
